@@ -30,6 +30,18 @@ CS 1.6 в AutoCAD (упрощенный движок CS1.6 + векторный 
 
 AutoCAD LT, macOS и Windows x86 находятся вне текущего охвата проекта.
 
+## Сборка для ZWCAD 2026
+
+Ветка **`zrx`** содержит портирование на ZWCAD 2026 через управляемый API ZWCAD (`ZwSoft.ZwCAD.*`, ZRX SDK). Игровая логика не меняется — заменяются только ссылки на API и проверка хоста.
+
+Требуется .NET SDK и ZRX SDK (`ZrxSdkDir`, по умолчанию `D:\ObjectZRX\ZWCAD_2026_ZRXSDK`):
+
+```
+dotnet build src/CadDustLab.csproj -c Release
+```
+
+Результат — `ZWCADCS.dll` (net47 x64) в `src/bin/v1.1.0/`. Загрузка: откройте чертёж в ZWCAD 2026, команда **`NETLOAD`**, выберите `ZWCADCS.dll`. Если ZWCAD блокирует сборку, добавьте её папку в доверенные пути. Команды те же: `CS16`, `DUSTWALK`, `DUSTSTOP` и другие.
+
 ## Управление
 
 | Клавиши | Действие |

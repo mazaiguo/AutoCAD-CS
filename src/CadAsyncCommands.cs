@@ -1,6 +1,16 @@
 using System.Diagnostics;
 using System.IO;
 using System.Text.Json;
+#if ZWCAD2026
+using ZwSoft.ZwCAD.ApplicationServices;
+using ZwSoft.ZwCAD.DatabaseServices;
+using ZwSoft.ZwCAD.Geometry;
+using ZwSoft.ZwCAD.GraphicsInterface;
+using ZwSoft.ZwCAD.Runtime;
+using ZwSoft.ZwCAD.Colors;
+using Acad=ZwSoft.ZwCAD.ApplicationServices.Application;
+using Polyline=ZwSoft.ZwCAD.DatabaseServices.Polyline;
+#else
 using Autodesk.AutoCAD.ApplicationServices;
 using Autodesk.AutoCAD.DatabaseServices;
 using Autodesk.AutoCAD.Geometry;
@@ -9,6 +19,7 @@ using Autodesk.AutoCAD.Runtime;
 using Autodesk.AutoCAD.Colors;
 using Acad=Autodesk.AutoCAD.ApplicationServices.Core.Application;
 using Polyline=Autodesk.AutoCAD.DatabaseServices.Polyline;
+#endif
 
 namespace CadDustLab;
 public class Commands

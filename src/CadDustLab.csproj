@@ -1,26 +1,26 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFrameworks>net47;net48;net8.0-windows;net10.0-windows</TargetFrameworks>
+    <TargetFramework>net47</TargetFramework>
     <LangVersion>latest</LangVersion>
     <UseWindowsForms>true</UseWindowsForms><UseWPF>true</UseWPF>
     <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
     <PlatformTarget>x64</PlatformTarget><EnableDefaultCompileItems>false</EnableDefaultCompileItems>
-    <AssemblyName>AutoCADCS</AssemblyName>
+    <AssemblyName>ZWCADCS</AssemblyName>
     <Version>1.1.0</Version>
-    <Title>CS 1.6 for AutoCAD</Title><Product>CS 1.6</Product>
+    <Title>CS 1.6 for ZWCAD</Title><Product>CS 1.6</Product>
     <OutputPath>bin/v1.1.0/</OutputPath>
     <IntermediateOutputPath>obj/v1.1.0/</IntermediateOutputPath>
     <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <!-- Override with -p:ZrxSdkDir=... when the SDK lives elsewhere. -->
+    <ZrxSdkDir Condition="'$(ZrxSdkDir)'==''">D:\ObjectZRX\ZWCAD_2026_ZRXSDK</ZrxSdkDir>
+    <DefineConstants>$(DefineConstants);ZWCAD2026</DefineConstants>
   </PropertyGroup>
-  <PropertyGroup Condition="'$(TargetFramework)' == 'net47'"><AcadSdkVersion>23.1.0</AcadSdkVersion><DefineConstants>$(DefineConstants);ACAD2020</DefineConstants></PropertyGroup>
-  <PropertyGroup Condition="'$(TargetFramework)' == 'net48'"><AcadSdkVersion>24.0.0</AcadSdkVersion><DefineConstants>$(DefineConstants);ACAD2021</DefineConstants></PropertyGroup>
-  <PropertyGroup Condition="'$(TargetFramework)' == 'net8.0-windows'"><AcadSdkVersion>25.0.1</AcadSdkVersion><DefineConstants>$(DefineConstants);ACAD2025</DefineConstants></PropertyGroup>
-  <PropertyGroup Condition="'$(TargetFramework)' == 'net10.0-windows'"><AcadSdkVersion>26.0.0</AcadSdkVersion><DefineConstants>$(DefineConstants);ACAD2027</DefineConstants></PropertyGroup>
-  <ItemGroup Condition="'$(TargetFramework)' != ''">
-    <PackageReference Include="AutoCAD.NET" Version="$(AcadSdkVersion)" PrivateAssets="all" ExcludeAssets="runtime"/>
+  <ItemGroup>
+    <Reference Include="ZwManaged"><HintPath>$(ZrxSdkDir)\inc\ZwManaged.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="ZwDatabaseMgd"><HintPath>$(ZrxSdkDir)\inc\ZwDatabaseMgd.dll</HintPath><Private>false</Private></Reference>
   </ItemGroup>
-  <ItemGroup Condition="'$(TargetFramework)' == 'net47' Or '$(TargetFramework)' == 'net48'">
+  <ItemGroup>
     <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all"/>
     <PackageReference Include="System.Text.Json" Version="10.0.14"/>
   </ItemGroup>
@@ -41,7 +41,4 @@
     <EmbeddedResource Include="../assets/world-weapons.json.gz" LogicalName="CadDustLab.world-weapons.json.gz"/>
     <EmbeddedResource Include="../assets/plan-vectors.json" LogicalName="CadDustLab.plan-vectors.json"/><EmbeddedResource Include="../assets/wall-lettering.json" LogicalName="CadDustLab.wall-lettering.json"/>
   </ItemGroup>
-  <Target Name="DoNotShipHostAssemblies" AfterTargets="ResolveReferences">
-    <ItemGroup><ReferenceCopyLocalPaths Remove="@(ReferenceCopyLocalPaths)" Condition="$([System.String]::Copy('%(ReferenceCopyLocalPaths.NuGetPackageId)').StartsWith('AutoCAD.NET'))"/></ItemGroup>
-  </Target>
 </Project>

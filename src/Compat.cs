@@ -26,6 +26,11 @@ namespace CadDustLab
         }
         internal static TValue GetValueOrDefault<TKey,TValue>(this Dictionary<TKey,TValue> source,TKey key,TValue fallback=default!) where TKey:notnull
             =>source.TryGetValue(key,out var value)?value:fallback;
+#if NETFRAMEWORK
+        // string.Contains(value, StringComparison) does not exist on .NET Framework.
+        // Instance overloads take precedence on Core targets, so this never shadows the BCL there.
+        internal static bool Contains(this string source,string value,StringComparison comparison)=>source.IndexOf(value,comparison)>=0;
+#endif
     }
 
     // Four-way min heap, matching PriorityQueue's first-child tie ordering.

@@ -30,6 +30,18 @@ All four modules compile against their respective Autodesk SDKs. Game logic is t
 
 AutoCAD LT, macOS and Windows x86 are outside the project's current scope.
 
+## Building for ZWCAD 2026
+
+The **`zrx`** branch ports the game to ZWCAD 2026 through ZWCAD's managed API (`ZwSoft.ZwCAD.*`, ZRX SDK). Game logic is untouched — only API references and host detection change.
+
+Requires the .NET SDK and the ZRX SDK (`ZrxSdkDir`, default `D:\ObjectZRX\ZWCAD_2026_ZRXSDK`):
+
+```
+dotnet build src/CadDustLab.csproj -c Release
+```
+
+The result is `ZWCADCS.dll` (net47 x64) in `src/bin/v1.1.0/`. To load: open a drawing in ZWCAD 2026, run **`NETLOAD`**, pick `ZWCADCS.dll`. If ZWCAD blocks the assembly, add its folder to trusted paths. Commands are the same: `CS16`, `DUSTWALK`, `DUSTSTOP` and the rest.
+
 ## Controls
 
 | Keys | Action |
